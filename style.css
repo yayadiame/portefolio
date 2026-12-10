@@ -1240,3 +1240,109 @@ a {
         margin: 0;
     }
 }
+
+/* ==========================================
+   DÉFILEMENT CONTINU DES TECHNOLOGIES
+========================================== */
+
+.tech-marquee {
+    width: 100%;
+    overflow: hidden;
+    padding: 25px 0;
+    background: rgba(255, 255, 255, 0.025);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tech-track {
+    display: flex;
+    width: max-content;
+    animation: defilement-technologies 32s linear infinite;
+    will-change: transform;
+}
+
+.tech-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 60px;
+    padding-right: 60px;
+    white-space: nowrap;
+}
+
+.tech-item {
+    display: inline-block;
+    color: var(--text-color);
+    font-size: clamp(1.15rem, 2.2vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Couleurs des technologies */
+
+.tech-item:nth-child(1) {
+    color: #e34f26;
+}
+
+.tech-item:nth-child(2) {
+    color: #777bb4;
+}
+
+.tech-item:nth-child(3) {
+    color: #1572b6;
+}
+
+.tech-item:nth-child(4) {
+    color: #ff2d20;
+}
+
+.tech-item:nth-child(5) {
+    color: #f0db4f;
+}
+
+.tech-item:nth-child(6) {
+    color: #38bdf8;
+}
+
+.tech-item:nth-child(7) {
+    color: #4f8fba;
+}
+
+.tech-item:nth-child(8) {
+    color: #f05032;
+}
+
+.tech-item:nth-child(9) {
+    color: #ffffff;
+}
+
+/* Animation de droite vers la gauche */
+
+@keyframes defilement-technologies {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Adaptation aux smartphones */
+
+@media (max-width: 576px) {
+
+    .tech-marquee {
+        padding: 20px 0;
+    }
+
+    .tech-group {
+        gap: 30px;
+        padding-right: 30px;
+    }
+
+    .tech-item {
+        font-size: 1.05rem;
+    }
+}
